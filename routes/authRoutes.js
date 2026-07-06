@@ -4,7 +4,6 @@ import {
   registerUser,
   loginUser,
   getCurrentUser,
-  getAllUsers,
 } from "../controllers/authController.js";
 
 const router = express.Router();
@@ -15,6 +14,5 @@ router.post("/login", loginUser);
 
 router.get("/me", authMiddleware, getCurrentUser);
 
-router.get("/all", getAllUsers);
 
 export default router;
