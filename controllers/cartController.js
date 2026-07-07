@@ -1,8 +1,11 @@
 import Cart from "../models/Cart.js";
+import Product from "../models/Product.js";
 
 export const getCart = async (req, res, next) => {
   try {
-    const cart = await Cart.findById(req.params.id);
+    const cart = await Cart.findOne({ user: req.user.id }).populate(
+      "products.product",
+    );
     if (!cart) {
       return res
         .status(404)
@@ -14,27 +17,38 @@ export const getCart = async (req, res, next) => {
   }
 };
 
-export const getAllCarts = async (req, res, next) => {
+export const addToCart = async (req, res, next) => {
   try {
-    const carts = await Cart.find({});
-    res.status(200).json({ success: true, data: carts });
-  } catch (err) {
-    next(err);
-  }
-};
-
-export const updateCart = async (req, res, next) => {
-  try {
-    const cart = await Cart.findById(req.params.id);
+    let cart = await Cart.findOne({ user: req.user.id });
     if (!cart) {
+      cart = await Cart.create({
+        user: req.user.id,
+        products: [],
+      });
+    }
+    const product = await Product.findById(req.body.productId);
+    if (!product) {
       return res
         .status(404)
-        .json({ success: false, message: "Cart not found" });
+        .json({ success: false, message: "product not found" });
     }
-    const updatedCart = await Cart.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
-    res.status(200).json({ success: true, data: updatedCart });
+    const existingItem = cart.products.find(
+      (item) => item.product.toString() === product._id.toString(),
+    );
+    if (existingItem) {
+      if (existingItem.quantity >= product.stock) {
+        return res.status(400).json({
+          success: false,
+          message: "Not enough stock",
+        });
+      }
+      existingItem.quantity++;
+    } else {
+      cart.products.push({ product: product._id, quantity: 1 });
+    }
+    await cart.save();
+
+    res.status(201).json({ success: true, data: cart });
   } catch (err) {
     next(err);
   }

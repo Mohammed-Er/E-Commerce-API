@@ -1,15 +1,13 @@
 import express from "express";
 import {
   getCart,
-  updateCart,
-  getAllCarts,
+  addToCart,
 } from "../controllers/cartController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 router.get("/", authMiddleware, getCart);
-router.get("/all", getAllCarts);
-router.patch("/", authMiddleware, updateCart);
+router.post("/", authMiddleware, addToCart);
 
 export default router;
