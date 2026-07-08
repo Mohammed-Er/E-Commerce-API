@@ -47,7 +47,7 @@ export const addToCart = async (req, res, next) => {
       cart.products.push({ product: product._id, quantity: 1 });
     }
     await cart.save();
-
+    await cart.populate("products.product");
     res.status(201).json({ success: true, data: cart });
   } catch (err) {
     next(err);
@@ -56,7 +56,8 @@ export const addToCart = async (req, res, next) => {
 
 export const updateCart = async (req, res, next) => {
   try {
-    const { productId } = req.params; const { quantity } = req.body;
+    const { productId } = req.params;
+    const { quantity } = req.body;
     const cart = await Cart.findOne({ user: req.user.id });
     if (!cart) {
       return res
@@ -86,6 +87,7 @@ export const updateCart = async (req, res, next) => {
     }
     existingItem.quantity = quantity;
     await cart.save();
+    await cart.populate("products.product");
     res.status(200).json({ success: true, data: cart });
   } catch (err) {
     next(err);
@@ -101,17 +103,17 @@ export const removeFromCart = async (req, res, next) => {
         .status(404)
         .json({ success: false, message: "Cart not found" });
     }
+    cart.products = cart.products.filter(
+      (item) => item.product.toString() !== productId,
+    );
     const product = await Product.findById(productId);
     if (!product) {
       return res
         .status(404)
         .json({ success: false, message: "Product not found" });
     }
-    cart.products = cart.products.filter(
-      (item) => item.product.toString() !== productId,
-    );
     await cart.save();
-    res.status(200).json({ success: true, data: cart });
+    res.status(200).json({ success: true });
   } catch (err) {
     next(err);
   }
