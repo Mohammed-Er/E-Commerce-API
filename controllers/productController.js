@@ -36,7 +36,7 @@ export const updateProduct = async (req, res, next) => {
     const updatedProuct = await Product.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true },
+      { new: true},
     );
     res.status(200).json({ success: true, data: updatedProuct });
   } catch (err) {
