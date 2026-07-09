@@ -1,42 +1,44 @@
 # 🛒 E-Commerce REST API
 
-A secure RESTful E-Commerce backend built with **Node.js**, **Express.js**, and **MongoDB**. The project implements authentication, role-based authorization, product management, and shopping cart functionality following a clean MVC architecture.
+A secure RESTful E-Commerce backend built with **Node.js**, **Express.js**, and **MongoDB** following the **MVC Architecture**. The API implements authentication, role-based authorization (RBAC), product management, and shopping cart functionality.
 
 ---
 
-## 🚀 Features
+#  Features
 
-### Authentication
-- User registration
-- User login
-- JWT authentication
-- Password hashing using bcrypt
+## Authentication
+- Register new users
+- Login users
+- JWT Authentication
+- Password hashing using bcryptjs
 
-### Authorization
+## Authorization
 - Role-Based Access Control (RBAC)
-- Admin-only product management routes
-- Protected user routes
+- Protected routes
+- Admin-only product management
 
-### Product Management
+## Product Management
 - Get all products
-- Get a single product
+- Get a product by ID
 - Create products (Admin)
 - Update products (Admin)
 - Delete products (Admin)
 
-### Shopping Cart
-- Create cart automatically
+## Shopping Cart
+- Automatically create cart for new users
 - View cart
 - Add products to cart
-- Update product quantity
+- Update cart item quantity
 - Remove products from cart
-- View individual cart item
+- View a specific cart item
 
-### Other
-- Centralized error handling
-- Environment variables
-- CORS enabled
-- MVC Architecture
+## Other
+- Centralized Error Handling
+- Environment Variables
+- MongoDB Atlas Support
+- CORS Enabled
+- Seed Script
+- Postman Collection Included
 
 ---
 
@@ -78,12 +80,17 @@ back_end/
 │
 ├── routes/
 │   ├── authRoutes.js
-│   ├── productRoutes.js
-│   └── cartRoutes.js
+│   ├── cartRoutes.js
+│   └── productRoutes.js
 │
 ├── utils/
 │   └── generateToken.js
 │
+├── postman demo/
+│   ├── E-Commerce.postman_collection.json
+│   └── E-Commerce Environment.postman_environment.json
+│
+├── seed.js
 ├── app.js
 ├── index.js
 ├── package.json
@@ -97,8 +104,8 @@ back_end/
 ## Authentication
 
 | Method | Endpoint | Description |
-|---------|----------|-------------|
-| POST | `/api/auth/register` | Register a user |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register user |
 | POST | `/api/auth/login` | Login |
 | GET | `/api/auth/me` | Get current user |
 
@@ -107,7 +114,7 @@ back_end/
 ## Products
 
 | Method | Endpoint | Access |
-|---------|----------|--------|
+|--------|----------|--------|
 | GET | `/api/products` | Public |
 | GET | `/api/products/:id` | Public |
 | POST | `/api/products` | Admin |
@@ -119,7 +126,7 @@ back_end/
 ## Cart
 
 | Method | Endpoint |
-|---------|----------|
+|--------|----------|
 | GET | `/api/carts` |
 | POST | `/api/carts` |
 | PATCH | `/api/carts/:productId` |
@@ -130,7 +137,7 @@ back_end/
 
 # 🔐 Authentication
 
-Protected routes require a JWT.
+Protected routes require a JWT token.
 
 ```
 Authorization: Bearer YOUR_TOKEN
@@ -140,9 +147,15 @@ Authorization: Bearer YOUR_TOKEN
 
 # ⚙ Installation
 
+Clone the repository
+
 ```bash
 git clone https://github.com/Mohammed-Er/E-Commerce-API.git
-cd back_end
+```
+
+Install dependencies
+
+```bash
 npm install
 ```
 
@@ -168,6 +181,48 @@ npm start
 
 ---
 
+# 🌱 Seed Database
+
+The project includes a seed script that clears the database and inserts sample users and products for testing.
+
+Run:
+
+```bash
+npm run seed
+```
+
+This will:
+
+- Delete existing Users
+- Delete existing Products
+- Delete existing Carts
+- Insert sample Admin and User accounts
+- Insert sample Products
+
+---
+
+# 📬 Postman Collection
+
+A complete Postman Collection and Environment are included inside:
+
+```
+postman demo/
+```
+
+Import both files into Postman to test every endpoint immediately.
+
+The environment already contains variables such as:
+
+- `baseUrl`
+- `jwt`
+- `productId`
+
+Simply login once to generate a JWT and paste it into the `jwt` variable.
+Note that some operations requires an admin jwt token like adding a new product
+and some operations like cart endpoints requires user jwt token
+
+---
+
 # 📈 Future Improvements
 
 - Order System
@@ -180,5 +235,3 @@ npm start
 - Checkout
 - Stripe Integration
 - React Frontend
-
----

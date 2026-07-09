@@ -23,6 +23,7 @@ const productSchema = new mongoose.Schema(
 
     category: {
       type: String,
+      enum: ["Electronics", "Clothing", "Home", "Books"],
       required: true,
       trim: true,
     },
