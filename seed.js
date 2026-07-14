@@ -44,49 +44,7 @@ const seedDatabase = async () => {
     console.log("Users created");
 
     // Create products
-    const products = await Product.insertMany([
-      {
-        name: "Gaming Mouse",
-        description: "RGB Gaming Mouse",
-        price: 800,
-        category: "Electronics",
-        image: "mouse.jpg",
-        stock: 20,
-      },
-      {
-        name: "Mechanical Keyboard",
-        description: "Blue Switch Keyboard",
-        price: 1500,
-        category: "Electronics",
-        image: "keyboard.jpg",
-        stock: 12,
-      },
-      {
-        name: "Node.js Book",
-        description: "Learn Backend Development",
-        price: 300,
-        category: "Books",
-        image: "nodebook.jpg",
-        stock: 35,
-      },
-      {
-        name: "Hoodie",
-        description: "Black Cotton Hoodie",
-        price: 700,
-        category: "Clothing",
-        image: "hoodie.jpg",
-        stock: 18,
-      },
-      {
-        name: "Desk Lamp",
-        description: "LED Lamp",
-        price: 450,
-        category: "Home",
-        image: "lamp.jpg",
-        stock: 15,
-      },
-    ]);
-    const products = [
+    const products = await Product.insertMany( [
       // Electronics
       {
         name: "Gaming Mouse",
@@ -254,8 +212,8 @@ const seedDatabase = async () => {
         image: "bookshelf.jpg",
         stock: 6,
       },
-    ];
-    const insertedProducts = await Product.insertMany(products);
+    ]);
+
     console.log("Products created");
 
     // Create cart for the user
