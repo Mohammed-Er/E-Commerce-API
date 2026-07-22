@@ -2,14 +2,15 @@
 
 A secure RESTful E-Commerce Backend API built with **Node.js**, **Express.js**, and **MongoDB** following the **MVC Architecture**.
 
-##  Project Goal
-The eCommerce API is a Node.js/Express REST API that models a real-world online store. It provides a complete backend layer for managing a product catalog and shopping carts, allowing shoppers to browse items and build their carts, while administrators can manage product inventory.
-
 The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, product management, shopping cart functionality, and is designed as the backend for a modern e-commerce application.
 
 ---
 
-#  User Stories
+# 🎯 Project Goal
+
+The API enables users to browse products, manage shopping carts, and authenticate securely using JWT, while administrators can manage the product catalog through role-based access control (RBAC). It also demonstrates backend best practices such as error handling, database seeding, and modular project organization.
+
+# User Stories
 
 ### Shopper
 
@@ -30,23 +31,23 @@ The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, p
 
 ---
 
-#  Features
+# Features
 
-##  Authentication
+## Authentication
 
 - Register new users
 - Login existing users
 - JWT Authentication
 - Password hashing using bcryptjs
 
-##  Authorization (RBAC)
+## Authorization (RBAC)
 
 - Role-Based Access Control
 - Protected Routes
 - Admin-only Product Management
 - User-only Cart Management
 
-## 📦 Product Management
+## Product Management
 
 - Get all products
 - Get product by ID
@@ -62,7 +63,7 @@ The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, p
 - Sorting
 - Pagination
 
-## 🛒 Shopping Cart
+## Shopping Cart
 
 - Automatically create a cart for new users
 - View cart
@@ -71,7 +72,7 @@ The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, p
 - Remove products from cart
 - View a specific cart item
 
-## ⚙ Other Features
+## Other Features
 
 - MVC Architecture
 - Centralized Error Handling
@@ -83,7 +84,7 @@ The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, p
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 - Node.js
 - Express.js
@@ -96,7 +97,7 @@ The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, p
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```text
 back_end/
@@ -142,7 +143,7 @@ back_end/
 
 ---
 
-# 📌 API Endpoints
+# API Endpoints
 
 ## Authentication
 
@@ -190,7 +191,7 @@ back_end/
 
 ---
 
-#  Authentication
+# Authentication
 
 Protected routes require a valid JWT.
 
@@ -200,7 +201,7 @@ Authorization: Bearer YOUR_TOKEN
 
 ---
 
-# ⚙ Installation
+# Installation
 
 Clone the repository
 
@@ -270,7 +271,7 @@ Password: 123456
 
 ---
 
-#  Postman Collection
+# Postman Collection
 
 The repository includes a complete Postman Collection and Environment inside:
 
@@ -292,7 +293,7 @@ Use a **User JWT** for shopping cart endpoints.
 
 ---
 
-#  Future Improvements
+# Future Improvements
 
 - Order Management System
 - Wishlist
@@ -301,3 +302,4 @@ Use a **User JWT** for shopping cart endpoints.
 - Stripe Integration
 - React Frontend
 - Docker Support
+- Swagger API Documentation
