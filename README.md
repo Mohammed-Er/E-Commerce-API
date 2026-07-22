@@ -1,38 +1,79 @@
 # 🛒 E-Commerce REST API
 
-A secure RESTful E-Commerce backend built with **Node.js**, **Express.js**, and **MongoDB** following the **MVC Architecture**. The API implements authentication, role-based authorization (RBAC), product management, and shopping cart functionality.
+A secure RESTful E-Commerce Backend API built with **Node.js**, **Express.js**, and **MongoDB** following the **MVC Architecture**.
+
+##  Project Goal
+The eCommerce API is a Node.js/Express REST API that models a real-world online store. It provides a complete backend layer for managing a product catalog and shopping carts, allowing shoppers to browse items and build their carts, while administrators can manage product inventory.
+
+The API provides **JWT Authentication**, **Role-Based Access Control (RBAC)**, product management, shopping cart functionality, and is designed as the backend for a modern e-commerce application.
+
+---
+
+#  User Stories
+
+### Shopper
+
+- As a shopper, I can register and log into my account.
+- As a shopper, I can browse all available products.
+- As a shopper, I can view product details.
+- As a shopper, I can add products to my shopping cart.
+- As a shopper, I can update product quantities in my cart.
+- As a shopper, I can remove products from my cart.
+- As a shopper, I can view my current shopping cart.
+
+### Administrator
+
+- As an administrator, I can create new products.
+- As an administrator, I can update existing products.
+- As an administrator, I can delete products.
+- As an administrator, I can manage the product catalog securely.
 
 ---
 
 #  Features
 
-## Authentication
+##  Authentication
+
 - Register new users
-- Login users
+- Login existing users
 - JWT Authentication
 - Password hashing using bcryptjs
 
-## Authorization
-- Role-Based Access Control (RBAC)
-- Protected routes
-- Admin-only product management
+##  Authorization (RBAC)
 
-## Product Management
+- Role-Based Access Control
+- Protected Routes
+- Admin-only Product Management
+- User-only Cart Management
+
+## 📦 Product Management
+
 - Get all products
-- Get a product by ID
+- Get product by ID
 - Create products (Admin)
 - Update products (Admin)
 - Delete products (Admin)
 
-## Shopping Cart
-- Automatically create cart for new users
+### Advanced Query Features
+
+- Product Search
+- Category Filtering
+- Price Range Filtering
+- Sorting
+- Pagination
+
+## 🛒 Shopping Cart
+
+- Automatically create a cart for new users
 - View cart
 - Add products to cart
-- Update cart item quantity
+- Update product quantity
 - Remove products from cart
 - View a specific cart item
 
-## Other
+## ⚙ Other Features
+
+- MVC Architecture
 - Centralized Error Handling
 - Environment Variables
 - MongoDB Atlas Support
@@ -57,7 +98,7 @@ A secure RESTful E-Commerce backend built with **Node.js**, **Express.js**, and 
 
 # 📂 Project Structure
 
-```
+```text
 back_end/
 │
 ├── config/
@@ -70,7 +111,7 @@ back_end/
 │
 ├── middleware/
 │   ├── authMiddleware.js
-│   ├── adminMiddleWare.js
+│   ├── adminMiddleware.js
 │   └── errorHandler.js
 │
 ├── models/
@@ -82,6 +123,8 @@ back_end/
 │   ├── authRoutes.js
 │   ├── cartRoutes.js
 │   └── productRoutes.js
+│
+├── services/
 │
 ├── utils/
 │   └── generateToken.js
@@ -104,29 +147,41 @@ back_end/
 ## Authentication
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Register user |
+|---------|----------|-------------|
+| POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Get current user |
+| GET | `/api/auth/me` | Get current authenticated user |
 
 ---
 
 ## Products
 
 | Method | Endpoint | Access |
-|--------|----------|--------|
+|---------|----------|--------|
 | GET | `/api/products` | Public |
 | GET | `/api/products/:id` | Public |
 | POST | `/api/products` | Admin |
 | PATCH | `/api/products/:id` | Admin |
 | DELETE | `/api/products/:id` | Admin |
 
+### Query Parameters
+
+| Query | Description |
+|--------|-------------|
+| `search=laptop` | Search products by name or description |
+| `category=Electronics` | Filter by category |
+| `minPrice=100` | Minimum price |
+| `maxPrice=500` | Maximum price |
+| `sort=price` | Sort ascending |
+| `sort=-price` | Sort descending |
+| `page=2&limit=10` | Pagination |
+
 ---
 
 ## Cart
 
 | Method | Endpoint |
-|--------|----------|
+|---------|----------|
 | GET | `/api/carts` |
 | POST | `/api/carts` |
 | PATCH | `/api/carts/:productId` |
@@ -135,11 +190,11 @@ back_end/
 
 ---
 
-# 🔐 Authentication
+#  Authentication
 
-Protected routes require a JWT token.
+Protected routes require a valid JWT.
 
-```
+```http
 Authorization: Bearer YOUR_TOKEN
 ```
 
@@ -167,7 +222,7 @@ MONGO_URI=your_mongodb_uri
 JWT_SECRET=your_secret
 ```
 
-Run the server
+Run the project
 
 ```bash
 npm run dev
@@ -183,9 +238,7 @@ npm start
 
 # 🌱 Seed Database
 
-The project includes a seed script that clears the database and inserts sample users and products for testing.
-
-Run:
+Run
 
 ```bash
 npm run seed
@@ -196,42 +249,55 @@ This will:
 - Delete existing Users
 - Delete existing Products
 - Delete existing Carts
-- Insert sample Admin and User accounts
+- Insert sample Users
 - Insert sample Products
+
+### Test Accounts
+
+#### Admin
+
+```
+Email: admin@test.com
+Password: 123456
+```
+
+#### User
+
+```
+Email: user@test.com
+Password: 123456
+```
 
 ---
 
-# 📬 Postman Collection
+#  Postman Collection
 
-A complete Postman Collection and Environment are included inside:
+The repository includes a complete Postman Collection and Environment inside:
 
-```
+```text
 postman demo/
 ```
 
-Import both files into Postman to test every endpoint immediately.
+Import both files into Postman.
 
-The environment already contains variables such as:
+Environment Variables:
 
 - `baseUrl`
 - `jwt`
 - `productId`
 
-Simply login once to generate a JWT and paste it into the `jwt` variable.
-Note that some operations requires an admin jwt token like adding a new product
-and some operations like cart endpoints requires user jwt token
+Use an **Admin JWT** for product management endpoints.
+
+Use a **User JWT** for shopping cart endpoints.
 
 ---
 
-# 📈 Future Improvements
+#  Future Improvements
 
-- Order System
-- Product Search
-- Filtering
-- Sorting
-- Pagination
+- Order Management System
 - Wishlist
 - Product Reviews
-- Checkout
+- Checkout System
 - Stripe Integration
 - React Frontend
+- Docker Support

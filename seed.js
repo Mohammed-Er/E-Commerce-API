@@ -228,6 +228,14 @@ const seedDatabase = async () => {
           product: products[2]._id,
           quantity: 1,
         },
+        {
+          product: products[4]._id,
+          quantity: 3,
+        },
+        {
+          product: products[6]._id,
+          quantity: 1,
+        },
       ],
     });
 
